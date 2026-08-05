@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-audio-base="assets/audio/">
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" data-view="home" data-scroll-target="games-section" aria-label="Open games">
+          <span class="brand-mark">E</span>
+          <span><strong>English</strong><b>Quest</b></span>
+        </button>
+        <nav aria-label="Main navigation">
+          <a class="nav-link active" href="#games-section" data-section-link="games-section">Games</a>
+          <a class="nav-link" href="#how-to-play" data-section-link="how-to-play">How to Play</a>
+          <a class="nav-link" href="#rewards" data-section-link="rewards">Rewards</a>
+          <a class="nav-link" href="https://vk.ru/braveandcuriousenglish" target="_blank" rel="noopener noreferrer">VK Community</a>
+        </nav>
+        <div class="sound-menu" id="sound-menu">
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Turn sound on">Sound Off</button>
+          <button class="sound-settings-toggle" id="sound-settings-toggle" type="button" aria-label="Open sound settings">⚙</button>
+          <div class="sound-panel hidden" id="sound-panel">
+            <label for="music-volume">Music <span id="music-volume-value">15</span></label>
+            <input id="music-volume" type="range" min="0" max="100" value="15" />
+            <label for="effects-volume">Effects <span id="effects-volume-value">45</span></label>
+            <input id="effects-volume" type="range" min="0" max="100" value="45" />
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="home-view view active" id="home-view" aria-labelledby="home-title">
+          <p class="eyebrow">Three quests. One sharper ear for English.</p>
+          <h1 id="home-title">Choose Your Adventure</h1>
+          <p class="subtitle">Train English chunks through fast fantasy mini-games.</p>
+
+          <section class="scroll-cabinet homepage-section" id="quest-scrolls" aria-labelledby="quest-scrolls-title">
+            <div class="scroll-cabinet-heading">
+              <p class="eyebrow">Before the trials</p>
+              <h2 id="quest-scrolls-title">Quest Scrolls</h2>
+            </div>
+            <div class="scroll-grid">
+              <article class="quest-scroll-card quest-scroll-card--mission mission-scroll-card">
+                <span class="quest-frame-corner corner-top-left" aria-hidden="true"></span>
+                <span class="quest-frame-corner corner-top-right" aria-hidden="true"></span>
+                <span class="quest-frame-corner corner-bottom-left" aria-hidden="true"></span>
+                <span class="quest-frame-corner corner-bottom-right" aria-hidden="true"></span>
+                <div class="quest-scroll-crest quest-scroll-crest--mission" aria-hidden="true">
+                  <span class="crest-laurel left"></span>
+                  <span class="crest-crown"></span>
+                  <span class="crest-shield"></span>
+                  <span class="crest-laurel right"></span>
+                </div>
+                <div class="scroll-card-copy">
+                  <h3 class="quest-scroll-title">Mission Scroll</h3>
+                  <span class="quest-title-rule" aria-hidden="true"></span>
+                  <p class="quest-scroll-description">The ancient parchment reveals your path through the three trials.</p>
+                </div>
+                <div class="scroll-visual mission-scroll-visual" aria-hidden="true">
+                  <span class="scroll-aura"></span>
+                  <img class="scroll-art-image" src="assets/images/scrolls/mission-scroll-art.png" alt="" />
+                  <span class="scroll-cloth"></span>
+                  <span class="scroll-spark spark-one"></span>
+                  <span class="scroll-spark spark-two"></span>
+                  <span class="scroll-rod top"></span>
+                  <span class="scroll-page">
+                    <span class="scroll-map-mark mark-one"></span>
+                    <span class="scroll-map-mark mark-two"></span>
+                    <span class="scroll-script line-one"></span>
+                    <span class="scroll-script line-two"></span>
+                    <span class="scroll-emblem"></span>
+                    <span class="wax-seal"></span>
+                  </span>
+                  <span class="scroll-rod bottom"></span>
+                </div>
+                <div class="quest-scroll-actions">
+                  <button class="primary-action secondary-action quest-scroll-button" id="open-mission-scroll" type="button">READ THE MISSION</button>
+                </div>
+              </article>
+
+              <article class="quest-scroll-card quest-scroll-card--knowledge knowledge-scroll-card" id="knowledge-scroll-card">
+                <span class="quest-frame-corner corner-top-left" aria-hidden="true"></span>
+                <span class="quest-frame-corner corner-top-right" aria-hidden="true"></span>
+                <span class="quest-frame-corner corner-bottom-left" aria-hidden="true"></span>
+                <span class="quest-frame-corner corner-bottom-right" aria-hidden="true"></span>
+                <div class="quest-scroll-crest quest-scroll-crest--knowledge" aria-hidden="true">
+                  <span class="crest-orbit orbit-one"></span>
+                  <span class="crest-orbit orbit-two"></span>
+                  <span class="crest-star"></span>
+                </div>
+                <div class="scroll-card-copy">
+                  <h3 class="quest-scroll-title" id="knowledge-scroll-title">Scroll of Knowledge</h3>
+                  <span class="quest-title-rule" aria-hidden="true"></span>
+                  <p class="quest-scroll-description" id="knowledge-scroll-copy">The ancient scroll contains the English chunks hidden across the three trials.</p>
+                </div>
+                <div class="scroll-visual knowledge-scroll-visual" id="knowledge-scroll-visual" aria-hidden="true">
+                  <span class="scroll-aura"></span>
+                  <img class="scroll-art-image" src="assets/images/scrolls/knowledge-scroll-art.png" alt="" />
+                  <span class="arcane-glow-ring"></span>
+                  <span class="scroll-chain"></span>
+                  <span class="scroll-rod top"></span>
+                  <span class="scroll-page">
+                    <span class="arcane-diagram"></span>
+                    <span class="scroll-rune rune-one"></span>
+                    <span class="scroll-rune rune-two"></span>
+                    <span class="scroll-rune rune-three"></span>
+                    <span class="scroll-script line-one"></span>
+                    <span class="scroll-script line-two"></span>
+                    <span class="wax-seal"></span>
+                    <span class="ember ember-one"></span>
+                    <span class="ember ember-two"></span>
+                    <span class="ash ash-one"></span>
+                    <span class="ash ash-two"></span>
+                    <span class="ash ash-three"></span>
+                  </span>
+                  <span class="scroll-rod bottom"></span>
+                </div>
+                <div class="quest-scroll-actions">
+                  <p class="scroll-uses" id="knowledge-scroll-uses" aria-live="polite">USES LEFT: 2</p>
+                  <button class="primary-action quest-scroll-button" id="open-knowledge-scroll" type="button">OPEN THE SCROLL</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <div class="game-grid homepage-section" id="games-section" aria-label="Available games">
+            <article class="game-card">
+              <img src="assets/chunk-builder.png" alt="" />
+              <div class="card-shade"></div>
+              <div class="card-content">
+                <span class="crest green">CB</span>
+                <h2>Chunk Builder</h2>
+                <p>Build a natural sentence from shuffled words.</p>
+                <button class="play-button green" data-game="chunk">Play</button>
+              </div>
+            </article>
+
+            <article class="game-card">
+              <img src="assets/find-impostor.png" alt="" />
+              <div class="card-shade"></div>
+              <div class="card-content">
+                <span class="crest red">FI</span>
+                <h2>Find the Impostor</h2>
+                <p>Spot the phrase that sounds wrong or unnatural.</p>
+                <button class="play-button red" data-game="impostor">Play</button>
+              </div>
+            </article>
+
+            <article class="game-card">
+              <img src="assets/match-it.png" alt="" />
+              <div class="card-shade"></div>
+              <div class="card-content">
+                <span class="crest blue">MI</span>
+                <h2>Match It!</h2>
+                <p>Connect an English chunk with its meaning.</p>
+                <button class="play-button blue" data-game="match">Play</button>
+              </div>
+            </article>
+          </div>
+
+          <section class="info-section homepage-section" id="how-to-play" aria-labelledby="how-title">
+            <p class="eyebrow">Start your quest</p>
+            <h2 id="how-title">How to Play</h2>
+            <p>Choose a game, complete the challenges and earn points.</p>
+            <p>Build sentences, find language mistakes and match useful English phrases with their meanings.</p>
+            <p>Your best result is saved automatically on this device.</p>
+          </section>
+
+          <section class="rewards-section homepage-section" id="rewards" aria-labelledby="rewards-title">
+            <p class="eyebrow">Collect Your Relics</p>
+            <h2 id="rewards-title">Rewards & Achievements</h2>
+            <p class="reward-motto">Learn. Collect. Master.</p>
+            <p class="rewards-intro">
+              Complete the three quests, collect the ancient relics and unlock the English Vault.
+            </p>
+            <p class="relic-progress" id="relic-progress" aria-live="polite">Relics collected: 0 / 3</p>
+
+            <div class="reward-grid" id="reward-grid" aria-label="Game rewards"></div>
+
+            <div class="vault-panel" id="vault-panel">
+              <p class="eyebrow">The English Vault</p>
+              <h3>The English Vault</h3>
+              <p class="vault-status" id="vault-status">The vault is sealed</p>
+              <p class="vault-copy" id="vault-copy">Collect all three relics to unlock the final achievement.</p>
+
+              <div class="vault-slots" id="vault-slots" aria-label="Relic slots"></div>
+
+              <div class="treasure-wrap" aria-label="English Vault chest locked. Collect all three relics to open it.">
+                <div class="energy-line line-one" aria-hidden="true"></div>
+                <div class="energy-line line-two" aria-hidden="true"></div>
+                <div class="energy-line line-three" aria-hidden="true"></div>
+                <div class="treasure-chest" id="treasure-chest" aria-hidden="true">
+                  <div class="chest-lock"></div>
+                  <div class="chest-light"></div>
+                  <span class="dust dust-one"></span>
+                  <span class="dust dust-two"></span>
+                  <span class="dust dust-three"></span>
+                </div>
+              </div>
+
+              <div class="champion-panel hidden" id="champion-panel" aria-live="polite">
+                <div class="champion-seal" aria-label="English Quest Champion emblem">
+                  <span>EQ</span>
+                </div>
+                <p class="eyebrow">The English Vault is Open</p>
+                <h4>English Quest Champion</h4>
+                <p>You completed all three quests and united the ancient relics.</p>
+                <p>Your English adventure has only just begun.</p>
+                <div class="secret-code">
+                  <span>Secret code:</span>
+                  <strong>LEVEL UP</strong>
+                </div>
+                <button class="primary-action" id="copy-code">COPY CODE</button>
+                <small>Show this code to your teacher.</small>
+              </div>
+
+              <button class="primary-action secondary-action hidden" id="replay-vault">REPLAY VAULT OPENING</button>
+            </div>
+
+            <button class="primary-action secondary-action reset-rewards" id="reset-rewards">RESET REWARDS</button>
+          </section>
+
+        </section>
+
+        <section class="game-view view" id="game-view" aria-live="polite">
+          <div class="game-header">
+            <button class="back-button" data-view="home" aria-label="Back to games">Back to Games</button>
+            <div>
+              <p class="eyebrow" id="game-kicker">Quest</p>
+              <h1 id="game-title">Game</h1>
+              <p class="game-subtitle" id="game-subtitle">Quest subtitle</p>
+            </div>
+            <div class="score-pill"><small>XP Earned</small><span id="score">0</span> XP</div>
+          </div>
+
+          <div class="game-stage" id="game-stage"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sound-choice-backdrop hidden" id="sound-choice" role="dialog" aria-modal="true" aria-labelledby="sound-choice-title">
+      <div class="sound-choice-panel">
+        <p class="eyebrow" id="sound-choice-title">Enter the Quest</p>
+        <h2>Would you like to begin with sound?</h2>
+        <div class="controls">
+          <button class="primary-action" id="enter-with-sound">Enter with Sound</button>
+          <button class="primary-action secondary-action" id="continue-silently">Continue Silently</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop hidden" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+      <div class="modal-panel">
+        <h2 id="reset-modal-title">RESET ALL REWARDS?</h2>
+        <p>This will remove all collected relics and the English Quest Champion achievement.</p>
+        <p>Your games and learning content will not be deleted.</p>
+        <div class="controls">
+          <button class="primary-action secondary-action" id="cancel-reset">CANCEL</button>
+          <button class="primary-action red" id="confirm-reset">RESET</button>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-modal-backdrop hidden" id="scroll-modal" role="dialog" aria-modal="true" aria-labelledby="scroll-modal-title" aria-describedby="scroll-modal-status">
+      <div class="scroll-modal-panel" role="document">
+        <button class="scroll-close" id="scroll-modal-close" type="button" aria-label="Close scroll">×</button>
+        <p class="eyebrow" id="scroll-modal-status">Ancient parchment</p>
+        <h2 id="scroll-modal-title">Mission Scroll</h2>
+        <div class="scroll-modal-body" id="scroll-modal-body" tabindex="0"></div>
+        <div class="controls" id="scroll-modal-actions"></div>
+      </div>
+    </div>
+    <div class="modal-backdrop hidden" id="knowledge-final-warning" role="dialog" aria-modal="true" aria-labelledby="knowledge-warning-title">
+      <div class="modal-panel warning-scroll-panel">
+        <p class="eyebrow">Final use</p>
+        <h2 id="knowledge-warning-title">FINAL USE</h2>
+        <p>This is your last chance to consult the Scroll of Knowledge.</p>
+        <p>When you close it, the parchment will burn and its secrets will be lost.</p>
+        <div class="controls">
+          <button class="primary-action secondary-action" id="cancel-knowledge-warning" type="button">CANCEL</button>
+          <button class="primary-action" id="confirm-knowledge-warning" type="button">OPEN THE SCROLL</button>
+        </div>
+      </div>
+    </div>
+    <div class="vault-unlock-backdrop hidden" id="vault-unlock-modal" role="dialog" aria-modal="true" aria-labelledby="vault-unlock-title" aria-describedby="vault-unlock-message">
+      <div class="vault-unlock-panel vault-unlock-modal--preparing" role="document">
+        <p class="eyebrow">The final seal</p>
+        <h2 id="vault-unlock-title">THE THREE RELICS ARE UNITED</h2>
+        <p class="vault-unlock-message" id="vault-unlock-message" aria-live="polite">The English Vault has awakened.</p>
+        <p class="vault-sound-status hidden" id="vault-sound-status">SOUND OFF</p>
+        <div class="vault-unlock-relics" id="vault-unlock-relics" aria-label="Collected relics"></div>
+        <div class="vault-unlock-stage" aria-label="English Vault chest opening">
+          <span class="vault-energy-line modal-line-one" aria-hidden="true"></span>
+          <span class="vault-energy-line modal-line-two" aria-hidden="true"></span>
+          <span class="vault-energy-line modal-line-three" aria-hidden="true"></span>
+          <div class="treasure-chest vault-unlock-chest vault-chest--locked" id="vault-unlock-chest" aria-hidden="true">
+            <div class="chest-lock"></div>
+            <div class="chest-light"></div>
+            <span class="dust dust-one"></span>
+            <span class="dust dust-two"></span>
+            <span class="dust dust-three"></span>
+          </div>
+        </div>
+        <div class="vault-unlock-result hidden" id="vault-unlock-result">
+          <p class="eyebrow">The English Vault is Open</p>
+          <h3>ENGLISH QUEST CHAMPION</h3>
+          <p>You have completed all three trials and claimed the ancient relics.</p>
+        </div>
+        <div class="controls vault-unlock-controls">
+          <button class="primary-action hidden" id="open-vault-sequence" type="button">OPEN THE VAULT</button>
+          <button class="primary-action hidden" id="claim-vault-victory" type="button">CLAIM THE VICTORY</button>
+        </div>
+      </div>
+    </div>
+    <script src="assets/js/audio-manager.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
